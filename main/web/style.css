@@ -1,0 +1,112 @@
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --text: #1c1e21;
+  --muted: #6b7280;
+  --border: #e2e5e9;
+  --accent: #2563eb;
+  --accent-text: #ffffff;
+  --danger: #dc2626;
+  --ok: #16a34a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111418;
+    --card: #1a1f26;
+    --text: #e6e8eb;
+    --muted: #9aa3ae;
+    --border: #2a313a;
+    --accent: #3b82f6;
+    --danger: #f87171;
+    --ok: #4ade80;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 1rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+main { max-width: 32rem; margin: 2rem auto; }
+
+h1 { margin: 0; font-size: 1.6rem; }
+h2 { margin: 0 0 1rem; font-size: 1.15rem; }
+
+.subtitle { margin: 0.25rem 0 1.5rem; color: var(--muted); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+
+form { display: flex; gap: 0.5rem; }
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+input[type="text"]:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button {
+  padding: 0.55rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent);
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+button.remove {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+  color: var(--danger);
+  background: transparent;
+  border: 1px solid var(--danger);
+}
+
+.status { min-height: 1.4rem; margin: 0.75rem 0 0.25rem; font-size: 0.9rem; }
+.status.ok { color: var(--ok); }
+.status.error { color: var(--danger); }
+
+ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--border);
+}
+
+li .id {
+  min-width: 2rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+li .name { flex: 1; overflow-wrap: anywhere; }
+
+.empty { color: var(--muted); text-align: center; }

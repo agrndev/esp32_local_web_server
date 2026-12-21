@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESP32 Web Server</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main>
+        <h1>ESP32 Web Server</h1>
+        <p class="subtitle">developed by @agrndev</p>
+
+        <section class="card">
+            <h2>Users</h2>
+
+            <form id="add-form" autocomplete="off">
+                <input id="name-input" type="text" placeholder="New user name"
+                       maxlength="64" required>
+                <button type="submit">Add</button>
+            </form>
+
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+
+            <ul id="user-list"></ul>
+            <p id="empty" class="empty" hidden>No users yet.</p>
+        </section>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>

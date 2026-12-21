@@ -1,0 +1,28 @@
+menu "ESP32 Web Server"
+
+    config APP_WIFI_SSID
+        string "Wifi: SSID"
+        default "MySSID"
+
+    config APP_WIFI_PASS
+        string "Wifi: Password"
+        default "MyPassword"
+
+    config APP_WIFI_MAX_CONNECTION
+        int "Wifi: Max connections"
+        default 2
+
+    config APP_MDNS_HOSTNAME
+        string "MDNS: Custom hostname"
+        default "esp32"
+
+    config APP_ENABLE_PERSISTENT_STORAGE
+        bool "Storage: Enable persistent file"
+        default n
+
+    config APP_PERSIST_FILE_NAME
+        string "Storage: Persistent file name"
+        depends on APP_ENABLE_PERSISTENT_STORAGE
+        default "data.json"
+
+endmenu
